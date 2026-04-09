@@ -1,9 +1,29 @@
+/**
+ * Author: Nayan Patel
+ * Course: Java II
+ * Date: 4/09/2026
+ *
+ * Creating a HashMap which implements the put, get, containsKey, 
+ * and remove to make the HashMap functional and using chaining with LinkedLists. 
+ */
+
 import java.util.Iterator;
 import java.util.LinkedList;
 
-public class MyHashMap<K, V> {
 
-    // ── Inner entry class ─────────────────────────────────────────────────
+/**
+ * Represents a hash map data structure.
+ *
+ * @param <K> the type of keys maintained by this map
+ * @param <V> the type of mapped values
+ */
+public class MyHashMap<K, V> {
+    /**
+     * Class to hold key value pairs.
+     *
+     * @param <K> the type of the key
+     * @param <V> the type of the value
+     */
     static class Entry<K, V> {
         K key;
         V value;
@@ -14,40 +34,48 @@ public class MyHashMap<K, V> {
         }
     }
 
-    // ── Fields ────────────────────────────────────────────────────────────
     private LinkedList<Entry<K, V>>[] table;
     private int size;
     private static final int DEFAULT_CAPACITY = 11;
 
-    // ── Constructor ───────────────────────────────────────────────────────
+
+    /**
+     * Initializes an empty HashMap
+     */
     @SuppressWarnings("unchecked")
     public MyHashMap() {
         table = new LinkedList[DEFAULT_CAPACITY];
         size  = 0;
     }
 
-    // ── Hash helper ───────────────────────────────────────────────────────
+    /**
+     * Equation used to calculate the index for a given key.
+     *
+     * @param key the key to hash
+     * @return the index in the table array
+     */
     private int hash(K key) {
         // Keys must not be null
         return Math.abs(key.hashCode()) % table.length;
     }
 
-    // ── put ───────────────────────────────────────────────────────────────
+    /**
+     * Relates the value and the key in the map
+     * If the map contains a map for the key before, the old value is replaced.
+     * 
+     * @param key key with the specified value that should be with it
+     * @param value value associated with the specified key
+     * @return the previous value associated with key, or it's null if there was none
+     */
     public V put(K key, V value) {
-        // TODO Step 1: compute the index using hash(key)
         int index = hash(key);
 
-        // TODO Step 2: if table[index] is null, create a new LinkedList there
-        if(table[index] == null){
-            table[index] = new LinkedList<Entry<K,V>>();
+        if (table[index] == null){
+            table[index] = new LinkedList<Entry<K, V>>();
         }
 
-        // TODO Step 3: walk the list at table[index]
-        //   -- compare keys using .equals(), not ==
-        //   -- if an entry with the same key already exists, update its value
-        //      and return the OLD value (do not increment size)
-        for(Entry<K, V> entry : table[index]){
-            if(entry.key.equals(key)){
+        for (Entry<K, V> entry : table[index]){
+            if (entry.key.equals(key)){
                 V oldValue = entry.value;
                 entry.value = value;
                 return oldValue;
@@ -55,93 +83,99 @@ public class MyHashMap<K, V> {
         }
 
 
-        // TODO Step 4: no existing entry found -- add a new Entry to the
-        //   FRONT of the list (O(1) -- no traversal needed), increment size, return null
         table[index].addFirst(new Entry<>(key, value));
         size++;
         return null; 
     }
 
-    // ── get ───────────────────────────────────────────────────────────────
+    /**
+     * Returns the value to which the specified key is mapped.
+     *
+     * @param key the key whose value is to be returned
+     * @return the value to which the specified key is mapped, or is null
+     */
     public V get(K key) {
-        // TODO Step 1: compute the index using hash(key)
         int index = hash(key);
 
-        // TODO Step 2: if table[index] is null, return null (key not present)
-        if(table[index] == null){
+        if (table[index] == null){
             return null;
         }
 
-        // TODO Step 3: walk the list at table[index]
-        //   -- if an entry with a matching key is found, return its value
-        for(Entry<K, V> entry : table[index]){
-            if(entry.key.equals(key)){
+        for (Entry<K, V> entry : table[index]){
+            if (entry.key.equals(key)){
                 return entry.value;
             }
         }
 
-        // TODO Step 4: key was not in the list -- return null
-        return null; // replace this
+        return null; 
     }
 
-    // ── containsKey ───────────────────────────────────────────────────────
+    /**
+     * Returns true if this map contains the mapping for the specified key inputted.
+     *
+     * @param key the key in this map that is to be tested
+     * @return true if this map contains a mapping for the specified key
+     */
     public boolean containsKey(K key) {
-        // TODO: return true if the key exists in the map, false otherwise
-        // Hint: get(key) returns null when the key is not present --
-        //   but what if a key IS present and its value is null?
-        //   Walk the list directly to be safe.
         int index = hash(key);
-        for(Entry<K, V> entry : table[index]){
-            if(entry.key.equals(key)){
+        for (Entry<K, V> entry : table[index]){
+            if (entry.key.equals(key)){
                 return true;
             }
         }
 
-        return false; // replace this
+        return false;
     }
 
-    // ── remove ────────────────────────────────────────────────────────────
+    /**
+     * Removes the mapping for the specified key from this map if present.
+     *
+     * @param key key whose mapping is to be removed from the map
+     * @return the previous value associated with key, or null if there was none
+     */
     public V remove(K key) {
-        // TODO Step 1: compute the index using hash(key)
         int index = hash(key);
 
-        // TODO Step 2: if table[index] is null, return null (nothing to remove)
-        if(table[index] == null){
+        if (table[index] == null){
             return null;
         }
-        // TODO Step 3: walk the list at table[index]
-        //   -- compare keys using .equals(), not ==
-        //   -- if an entry with a matching key is found:
-        //      remove it from the list, decrement size, return its value
-        //   -- You cannot remove from a list inside a for-each loop.
-        //      Use an iterator: Iterator<Entry<K,V>> it = table[index].iterator()
-        //      then it.remove() when you find the match.
+
         Iterator<Entry<K,V>> it = table[index].iterator();
-        while(it.hasNext()){
+        while (it.hasNext()){
             Entry<K, V> entry = it.next();
-            if(entry.key.equals(key)){
+            if (entry.key.equals(key)){
                 V oldValue = entry.value;
                 it.remove();
                 size--;
                 return oldValue;
             }
         }
-        // TODO Step 4: key was not found -- return null
 
         return null; 
     }
-
-    // ── size ──────────────────────────────────────────────────────────────
+    /**
+     * Returns the number of key value mappings in this map.
+     *
+     * @return the number of key value mappings in this map
+     */
     public int size() {
         return size;
     }
 
-    // ── isEmpty ───────────────────────────────────────────────────────────
+    /**
+     * Returns true if this map contains no key-value mappings.
+     *
+     * @return true if this map contains no key-value mappings
+     */
     public boolean isEmpty() {
         return size == 0;
     }
 
-    // ── Test driver ───────────────────────────────────────────────────────
+    /**
+     * Entry point for the program. Tests the MyHashMap functionality.
+     *
+     * @param args commandline args
+     */    
     public static void main(String[] args) {
         MyHashMap<String, Integer> map = new MyHashMap<>();
 
