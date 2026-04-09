@@ -118,12 +118,13 @@ public class MyHashMap<K, V> {
         //      then it.remove() when you find the match.
         Iterator<Entry<K,V>> it = table[index].iterator();
         while(it.hasNext()){
-            if(it.equals(key)){
-                size--;
+            Entry<K, V> entry = it.next();
+            if(entry.key.equals(key)){
+                V oldValue = entry.value;
                 it.remove();
-                // STILL NEED TO RETURN!!!!
+                size--;
+                return oldValue;
             }
-            it.next();
         }
         // TODO Step 4: key was not found -- return null
 
