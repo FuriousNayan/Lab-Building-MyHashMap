@@ -67,7 +67,15 @@ public class MyHashMap<K, V> {
      * @param value value associated with the specified key
      * @return the previous value associated with key, or it's null if there was none
      */
+
+    // The put method compares keys using .equals() instead of == because == compares memory locations, so if we tried
+    // to compare two different objects, it would return false because they are in different memory locations. .equals() compares the objects itself, 
+    // and that is what we want for comparing keys. Remove uses an iterator because you can not remove while in a for-each loop, so an
+    // iterator is necessary to safely remove things from a linkedlist. 
     public V put(K key, V value) {
+        if(key == null){
+            return null;
+        }
         int index = hash(key);
 
         if (table[index] == null){
@@ -95,6 +103,9 @@ public class MyHashMap<K, V> {
      * @return the value to which the specified key is mapped, or is null
      */
     public V get(K key) {
+        if(key == null){
+            return null;
+        }
         int index = hash(key);
 
         if (table[index] == null){
@@ -117,6 +128,9 @@ public class MyHashMap<K, V> {
      * @return true if this map contains a mapping for the specified key
      */
     public boolean containsKey(K key) {
+        if(key == null){
+            return false;
+        }
         int index = hash(key);
         for (Entry<K, V> entry : table[index]){
             if (entry.key.equals(key)){
@@ -134,6 +148,9 @@ public class MyHashMap<K, V> {
      * @return the previous value associated with key, or null if there was none
      */
     public V remove(K key) {
+        if(key == null){
+            return null;
+        }
         int index = hash(key);
 
         if (table[index] == null){
