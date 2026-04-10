@@ -69,9 +69,9 @@ public class MyHashMap<K, V> {
      */
 
     // The put method compares keys using .equals() instead of == because == compares memory locations, so if we tried
-    // to compare two different objects, it would return false because they are in different memory locations. .equals() compares the objects itself, 
-    // and that is what we want for comparing keys. Remove uses an iterator because you can not remove while in a for-each loop, so an
-    // iterator is necessary to safely remove things from a linkedlist. 
+    // to compare two different objects, it would return false because they are in different memory locations but .equals() compares the objects itself, 
+    // and that is what we want for comparing keys. Remove uses an iterator because you can not remove while in a for-each loop (you would
+    // get a concurrent modification exception), so an iterator is necessary to safely remove things from a linkedlist. 
     public V put(K key, V value) {
         if(key == null){
             return null;
