@@ -1,5 +1,5 @@
 /**
- * Author: Nayan Patel
+ * Nayan Patel
  * Course: Java II
  * Date: 4/09/2026
  *
@@ -28,6 +28,12 @@ public class MyHashMap<K, V> {
         K key;
         V value;
 
+        /**
+         * Creates a new entry with the given key value pair.
+         *
+         * @param key the key being stored
+         * @param value the value paired with the key
+         */
         Entry(K key, V value) {
             this.key   = key;
             this.value = value;
@@ -40,7 +46,7 @@ public class MyHashMap<K, V> {
 
 
     /**
-     * Initializes an empty HashMap
+     * Initializes an empty HashMap.
      */
     @SuppressWarnings("unchecked")
     public MyHashMap() {
@@ -59,6 +65,16 @@ public class MyHashMap<K, V> {
         return Math.abs(key.hashCode()) % table.length;
     }
 
+
+    // The put method compares keys using .equals() instead of == because == 
+    // compares memory locations. If we tried to compare two different objects, 
+    // it would return false because they are in different memory locations and 
+    // .equals() compares the objects themselves, which is what we need. 
+
+    // Remove uses an iterator because you can not remove while in a for-each 
+    // loop (you would get a concurrent modification exception), so an 
+    // iterator is necessary to safely remove things from a LinkedList.
+    
     /**
      * Relates the value and the key in the map
      * If the map contains a map for the key before, the old value is replaced.
@@ -67,23 +83,18 @@ public class MyHashMap<K, V> {
      * @param value value associated with the specified key
      * @return the previous value associated with key, or it's null if there was none
      */
-
-    // The put method compares keys using .equals() instead of == because == compares memory locations, so if we tried
-    // to compare two different objects, it would return false because they are in different memory locations but .equals() compares the objects itself, 
-    // and that is what we want for comparing keys. Remove uses an iterator because you can not remove while in a for-each loop (you would
-    // get a concurrent modification exception), so an iterator is necessary to safely remove things from a linkedlist. 
     public V put(K key, V value) {
-        if(key == null){
+        if (key == null) {
             return null;
         }
         int index = hash(key);
 
-        if (table[index] == null){
+        if (table[index] == null) {
             table[index] = new LinkedList<Entry<K, V>>();
         }
 
-        for (Entry<K, V> entry : table[index]){
-            if (entry.key.equals(key)){
+        for (Entry<K, V> entry : table[index]) {
+            if (entry.key.equals(key)) {
                 V oldValue = entry.value;
                 entry.value = value;
                 return oldValue;
@@ -103,17 +114,17 @@ public class MyHashMap<K, V> {
      * @return the value to which the specified key is mapped, or is null
      */
     public V get(K key) {
-        if(key == null){
+        if (key == null) {
             return null;
         }
         int index = hash(key);
 
-        if (table[index] == null){
+        if (table[index] == null) {
             return null;
         }
 
-        for (Entry<K, V> entry : table[index]){
-            if (entry.key.equals(key)){
+        for (Entry<K, V> entry : table[index]) {
+            if (entry.key.equals(key)) {
                 return entry.value;
             }
         }
@@ -128,12 +139,13 @@ public class MyHashMap<K, V> {
      * @return true if this map contains a mapping for the specified key
      */
     public boolean containsKey(K key) {
-        if(key == null){
+        if (key == null) {
             return false;
         }
         int index = hash(key);
-        for (Entry<K, V> entry : table[index]){
-            if (entry.key.equals(key)){
+
+        for (Entry<K, V> entry : table[index]) {
+            if (entry.key.equals(key)) {
                 return true;
             }
         }
@@ -148,19 +160,19 @@ public class MyHashMap<K, V> {
      * @return the previous value associated with key, or null if there was none
      */
     public V remove(K key) {
-        if(key == null){
+        if (key == null) {
             return null;
         }
         int index = hash(key);
 
-        if (table[index] == null){
+        if (table[index] == null) {
             return null;
         }
 
         Iterator<Entry<K,V>> it = table[index].iterator();
-        while (it.hasNext()){
+        while (it.hasNext()) {
             Entry<K, V> entry = it.next();
-            if (entry.key.equals(key)){
+            if (entry.key.equals(key)) {
                 V oldValue = entry.value;
                 it.remove();
                 size--;
